@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Shared components — reused across sections. Section-specific styles
+   live in css/sections/*.css.
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-lh);
+  font-weight: var(--font-weight-semibold);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn--primary:hover {
+  background: var(--color-text-strong);
+  color: var(--color-text-inverse);
+}
+
+.btn--ghost {
+  border: var(--border);
+  color: var(--color-text-strong);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn--sm {
+  padding: var(--btn-sm-pad-y) var(--btn-sm-pad-x);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--card-pad);
+}
+
+/* ---------- Section title block (eyebrow + title + optional lead) ---------- */
+.section-head {
+  display: grid;
+  gap: var(--space-16);
+  margin-block-end: var(--section-title-gap);
+}
+
+/* ---------- Reveal defaults ----------
+   Elements animated on scroll start hidden only when JS is running
+   (html.js), so content is never lost without JavaScript. */
+.js [data-reveal] {
+  opacity: 0;
+}
