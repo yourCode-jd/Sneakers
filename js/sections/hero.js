@@ -42,10 +42,16 @@ export function initHero() {
       .to(q('[data-enter]'), { opacity: 1, y: 0, duration: DUR.base, stagger: 0.07 }, 0.8)
       .call(() => float.play());
 
-    /* ---------- Scroll: pinned scrub ----------
-       The hero pins for 75% of a viewport; the shoe travels down and
-       rotates toward the next section while the coral frame recedes
-       into a card, revealing the ink backdrop underneath. */
+    return () => float.kill();
+  });
+
+  /* ---------- Scroll: pinned scrub ----------
+     The hero pins for 75% of a viewport; the shoe travels down and
+     rotates toward the next section while the coral frame recedes
+     into a card, revealing the ink backdrop underneath. Skipped on
+     viewports shorter than the hero's 600px minimum, where pinning
+     would trap the CTA row below the fold. */
+  mm.add(`${MQ.motion} and (min-height: 600px)`, () => {
     const scrub = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -64,7 +70,5 @@ export function initHero() {
       .to(q('[data-exit="down"]'), { y: 30, autoAlpha: 0 }, 0)
       .to(q('.hero__frame'),
         { scale: 0.94, y: '-2vh', borderRadius: 40, ease: 'power1.in' }, 0.3);
-
-    return () => float.kill();
   });
 }

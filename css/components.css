@@ -82,7 +82,10 @@
 
 /* ---------- Reveal defaults ----------
    Elements animated on scroll start hidden only when JS is running
-   (html.js), so content is never lost without JavaScript. */
-.js [data-reveal] {
-  opacity: 0;
+   (html.js) AND motion is allowed, so content is never lost without
+   JavaScript or under prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+  }
 }

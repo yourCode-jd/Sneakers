@@ -2,7 +2,7 @@
    Above-the-fold inits run first; the rest are set up one per task,
    yielding to the main thread in between, so startup stays responsive. */
 
-import { ScrollTrigger, MQ, gsap } from './motion.js';
+import { ScrollTrigger } from './motion.js';
 import { initHero } from './sections/hero.js';
 import { initStatement } from './sections/statement.js';
 import { initCollection } from './sections/collection.js';
@@ -30,8 +30,3 @@ aboveTheFold.forEach((init) => init());
   /* Measure once more so pins and positions agree after all setup. */
   ScrollTrigger.refresh();
 })();
-
-/* Reduced motion: make sure nothing stays hidden if GSAP reveals are off. */
-gsap.matchMedia().add(`not ${MQ.motion}`, () => {
-  gsap.set('[data-reveal]', { clearProps: 'all', opacity: 1 });
-});

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sneaker — Premium Footwear</title>
-  <meta name="description" content="Premium footwear, engineered for the street. Explore the collection.">
+  <title>Drift — Premium Footwear</title>
+  <meta name="description" content="Premium footwear, engineered for the street. Meet the Drift 01 and explore the collection.">
   <meta name="theme-color" content="#ff4d1c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4D1C'/%3E%3C/svg%3E">
 
@@ -13,9 +13,27 @@
 
   <!-- Open Graph / Twitter (og:url, og:image and canonical pending the production domain) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sneaker — Premium Footwear">
+  <meta property="og:title" content="Drift — Premium Footwear">
   <meta property="og:description" content="Premium footwear, engineered for the street.">
   <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Product structured data (from established project data) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Drift 01",
+    "brand": { "@type": "Brand", "name": "Drift" },
+    "description": "Feather-light engineered knit over a sculpted cloud-foam sole — 290 grams of lift, built for the street.",
+    "color": "Bone / Carbon / Gum, Flame / Bone / Gum, Cobalt / Navy / Gum, Triple Ink / Gum",
+    "offers": {
+      "@type": "Offer",
+      "price": "180",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
 
   <!-- Fonts used above the fold -->
   <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,7 +64,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- ================= HERO ================= -->
     <section class="hero" data-hero aria-label="Drift 01 — featured sneaker">
@@ -341,7 +359,7 @@
               </div>
             </fieldset>
 
-            <fieldset class="buy__field" data-reveal>
+            <fieldset class="buy__field" data-reveal aria-describedby="size-error">
               <legend class="buy__legend">Size <small>— US men's</small></legend>
               <div class="buy__options buy__options--size">
                 <label class="buy__option"><input type="radio" name="size" value="7"><span>7</span></label>
@@ -352,7 +370,7 @@
                 <label class="buy__option"><input type="radio" name="size" value="12"><span>12</span></label>
                 <label class="buy__option"><input type="radio" name="size" value="13"><span>13</span></label>
               </div>
-              <p class="buy__error" data-buy-error hidden>Select a size to add to cart.</p>
+              <p class="buy__error" id="size-error" data-buy-error hidden>Select a size to add to cart.</p>
             </fieldset>
 
             <button type="submit" class="btn btn--primary buy__add" data-reveal>Add to cart — $180</button>
