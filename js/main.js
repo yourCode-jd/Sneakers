@@ -7,12 +7,14 @@ import { initHero } from './sections/hero.js';
 import { initStatement } from './sections/statement.js';
 import { initCollection } from './sections/collection.js';
 import { initCraft } from './sections/craft.js';
+import { initBuy } from './sections/buy.js';
+import { initFooter } from './sections/footer.js';
 
 /* Above the fold (filled in as sections land) */
 const aboveTheFold = [initHero];
 
 /* Below the fold, in page order */
-const belowTheFold = [initStatement, initCollection, initCraft];
+const belowTheFold = [initStatement, initCollection, initCraft, initBuy, initFooter];
 
 const yieldToMain = () => (globalThis.scheduler?.yield
   ? globalThis.scheduler.yield()

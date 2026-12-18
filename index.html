@@ -36,6 +36,8 @@
   <link rel="stylesheet" href="css/sections/statement.css">
   <link rel="stylesheet" href="css/sections/collection.css">
   <link rel="stylesheet" href="css/sections/craft.css">
+  <link rel="stylesheet" href="css/sections/buy.css">
+  <link rel="stylesheet" href="css/sections/footer.css">
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
@@ -306,8 +308,149 @@
       </div>
     </section>
 
+    <!-- ============ 06 · FINAL PURCHASE CTA ============ -->
+    <section class="buy section" id="shop" data-buy aria-labelledby="buy-title">
+      <p class="buy__bgword" aria-hidden="true">Drift</p>
+
+      <div class="container buy__grid">
+        <div class="buy__panel">
+          <p class="buy__eyebrow eyebrow" data-reveal>06 — The drop</p>
+          <h2 class="buy__title" id="buy-title" data-reveal>Get the <em>01.</em></h2>
+          <p class="buy__price" data-reveal>$180</p>
+
+          <form data-buy-form data-name="Drift 01" data-price="180" novalidate>
+            <fieldset class="buy__field" data-reveal>
+              <legend class="buy__legend">Colorway</legend>
+              <div class="buy__options">
+                <label class="buy__option">
+                  <input type="radio" name="color" value="bone" checked>
+                  <span>Bone / Carbon / Gum</span>
+                </label>
+                <label class="buy__option">
+                  <input type="radio" name="color" value="flame">
+                  <span>Flame / Bone / Gum</span>
+                </label>
+                <label class="buy__option">
+                  <input type="radio" name="color" value="cobalt">
+                  <span>Cobalt / Navy / Gum</span>
+                </label>
+                <label class="buy__option">
+                  <input type="radio" name="color" value="ink">
+                  <span>Triple Ink / Gum</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="buy__field" data-reveal>
+              <legend class="buy__legend">Size <small>— US men's</small></legend>
+              <div class="buy__options buy__options--size">
+                <label class="buy__option"><input type="radio" name="size" value="7"><span>7</span></label>
+                <label class="buy__option"><input type="radio" name="size" value="8"><span>8</span></label>
+                <label class="buy__option"><input type="radio" name="size" value="9"><span>9</span></label>
+                <label class="buy__option"><input type="radio" name="size" value="10"><span>10</span></label>
+                <label class="buy__option"><input type="radio" name="size" value="11"><span>11</span></label>
+                <label class="buy__option"><input type="radio" name="size" value="12"><span>12</span></label>
+                <label class="buy__option"><input type="radio" name="size" value="13"><span>13</span></label>
+              </div>
+              <p class="buy__error" data-buy-error hidden>Select a size to add to cart.</p>
+            </fieldset>
+
+            <button type="submit" class="btn btn--primary buy__add" data-reveal>Add to cart — $180</button>
+          </form>
+        </div>
+
+        <div class="buy__visual" aria-hidden="true">
+          <div class="buy__shoe-rise">
+            <div class="buy__shoe-float">
+              <div class="buy__stack">
+                <div class="buy__shoe is-active" data-color="bone">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images/collection/drift01-bone-880.avif">
+                    <img src="assets/images/collection/drift01-bone-880.webp" width="880" height="447" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </div>
+                <div class="buy__shoe" data-color="flame">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images/collection/drift01-flame-880.avif">
+                    <img src="assets/images/collection/drift01-flame-880.webp" width="880" height="459" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </div>
+                <div class="buy__shoe" data-color="cobalt">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images/collection/drift01-cobalt-880.avif">
+                    <img src="assets/images/collection/drift01-cobalt-880.webp" width="880" height="485" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </div>
+                <div class="buy__shoe" data-color="ink">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images/collection/drift01-ink-880.avif">
+                    <img src="assets/images/collection/drift01-ink-880.webp" width="880" height="484" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="buy__toast" role="status" data-buy-toast></div>
+    </section>
+
   </main>
 
-  <!-- <footer> lands with the last build step -->
+  <!-- ============ 07 · FOOTER ============ -->
+  <footer class="footer" data-footer aria-label="Site footer">
+    <div class="footer__frame">
+      <div class="container">
+        <p class="footer__eyebrow eyebrow" data-reveal>07 — The send-off</p>
+
+        <p class="footer__statement">
+          <span class="footer__line"><span class="footer__line-inner">Made to</span></span>
+          <span class="footer__line footer__line--outline"><span class="footer__line-inner">move you.</span></span>
+        </p>
+
+        <div class="footer__grid">
+          <div class="footer__brand" data-reveal>
+            <a class="site-header__logo" href="#main">Drift<sup>®</sup></a>
+            <p class="footer__tag">Premium footwear, engineered for the street.</p>
+          </div>
+
+          <nav class="footer__col" aria-label="Footer" data-reveal>
+            <h3>Explore</h3>
+            <ul>
+              <li><a class="footer__link" href="#collection">Collection</a></li>
+              <li><a class="footer__link" href="#craft">Craft</a></li>
+              <li><a class="footer__link" href="#story">Story</a></li>
+              <li><a class="footer__link" href="#shop">Shop</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer__col" data-reveal>
+            <h3>Follow</h3>
+            <ul>
+              <li><a class="footer__link" href="https://instagram.com" rel="noopener">Instagram</a></li>
+              <li><a class="footer__link" href="https://tiktok.com" rel="noopener">TikTok</a></li>
+              <li><a class="footer__link" href="https://youtube.com" rel="noopener">YouTube</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col" data-reveal>
+            <h3>Contact</h3>
+            <ul>
+              <li><a class="footer__link" href="mailto:hello@drift.example">hello@drift.example</a></li>
+              <li><a class="footer__link" href="#main">Back to top ↑</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bar" data-reveal>
+          <p>© 2026 Drift. All rights reserved.</p>
+          <p>Color in motion.</p>
+        </div>
+      </div>
+
+      <span class="footer__word" aria-hidden="true">Drift<sup>®</sup></span>
+    </div>
+  </footer>
 </body>
 </html>
