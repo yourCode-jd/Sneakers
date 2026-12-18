@@ -6,7 +6,7 @@
   <title>Drift — Premium Footwear</title>
   <meta name="description" content="Premium footwear, engineered for the street. Meet the Drift 01 and explore the collection.">
   <meta name="theme-color" content="#ff4d1c">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4D1C'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4D1C'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial,sans-serif' font-size='18' font-weight='900' text-anchor='middle' fill='%230B0B0D'%3ED%3C/text%3E%3C/svg%3E">
 
   <!-- Mark that JS is running: [data-reveal] elements hide only under html.js -->
   <script>document.documentElement.classList.add('js');</script>
@@ -15,7 +15,11 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Drift — Premium Footwear">
   <meta property="og:description" content="Premium footwear, engineered for the street.">
+  <meta property="og:image" content="assets/images/og/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/images/og/og-card.jpg">
 
   <!-- Product structured data (from established project data) -->
   <script type="application/ld+json">
@@ -48,17 +52,20 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/lenis.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/sections/header.css">
   <link rel="stylesheet" href="css/sections/hero.css">
   <link rel="stylesheet" href="css/sections/statement.css">
   <link rel="stylesheet" href="css/sections/collection.css">
   <link rel="stylesheet" href="css/sections/craft.css">
+  <link rel="stylesheet" href="css/sections/marquee.css">
   <link rel="stylesheet" href="css/sections/buy.css">
   <link rel="stylesheet" href="css/sections/footer.css">
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/main.js" type="module"></script>
 </head>
 <body>
@@ -93,17 +100,42 @@
           <div class="hero__shoe">
             <div class="hero__shoe-move">
               <div class="hero__shoe-float">
-                <picture>
-                  <source type="image/avif"
-                    srcset="assets/images/hero/shoe-600.avif 600w, assets/images/hero/shoe-1200.avif 1200w"
-                    sizes="(min-width: 768px) min(76vw, 980px), 94vw">
-                  <img
-                    src="assets/images/hero/shoe-1200.webp"
-                    srcset="assets/images/hero/shoe-600.webp 600w, assets/images/hero/shoe-1200.webp 1200w"
-                    sizes="(min-width: 768px) min(76vw, 980px), 94vw"
-                    width="1200" height="610" fetchpriority="high" decoding="async"
-                    alt="Drift 01 sneaker in bone and carbon with a gum sole, floating in mid-air in side profile">
-                </picture>
+                <div class="hero__slides" data-hero-slides>
+                  <div class="hero__slide is-active" data-colorway="Bone / Carbon / Gum">
+                    <picture>
+                      <source type="image/avif"
+                        srcset="assets/images/hero/shoe-600.avif 600w, assets/images/hero/shoe-1200.avif 1200w"
+                        sizes="(min-width: 768px) min(76vw, 980px), 94vw">
+                      <img
+                        src="assets/images/hero/shoe-1200.webp"
+                        srcset="assets/images/hero/shoe-600.webp 600w, assets/images/hero/shoe-1200.webp 1200w"
+                        sizes="(min-width: 768px) min(76vw, 980px), 94vw"
+                        width="1200" height="610" fetchpriority="high" decoding="async"
+                        alt="Drift 01 sneaker in bone and carbon with a gum sole, floating in mid-air in side profile">
+                    </picture>
+                  </div>
+                  <div class="hero__slide" data-colorway="Flame / Bone / Gum" aria-hidden="true">
+                    <picture>
+                      <source type="image/avif" srcset="assets/images/collection/drift01-flame-880.avif">
+                      <img src="assets/images/collection/drift01-flame-880.webp" width="880" height="459" loading="lazy" decoding="async"
+                        alt="Drift 01 sneaker in flame coral with a gum sole, floating in mid-air in side profile">
+                    </picture>
+                  </div>
+                  <div class="hero__slide" data-colorway="Cobalt / Navy / Gum" aria-hidden="true">
+                    <picture>
+                      <source type="image/avif" srcset="assets/images/collection/drift01-cobalt-880.avif">
+                      <img src="assets/images/collection/drift01-cobalt-880.webp" width="880" height="485" loading="lazy" decoding="async"
+                        alt="Drift 01 sneaker in cobalt and navy with a gum sole, floating in mid-air in side profile">
+                    </picture>
+                  </div>
+                  <div class="hero__slide" data-colorway="Triple Ink / Gum" aria-hidden="true">
+                    <picture>
+                      <source type="image/avif" srcset="assets/images/collection/drift01-ink-880.avif">
+                      <img src="assets/images/collection/drift01-ink-880.webp" width="880" height="484" loading="lazy" decoding="async"
+                        alt="Drift 01 sneaker in triple ink with a gum sole, floating in mid-air in side profile">
+                    </picture>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -117,10 +149,16 @@
                 <a class="btn btn--ghost-ink" href="#craft">Explore the craft</a>
               </div>
             </div>
-            <p class="hero__meta" data-enter>
+            <div class="hero__meta" data-enter>
               <span class="hero__price">$180</span>
-              Bone / Carbon / Gum
-            </p>
+              <span class="hero__colorway" data-hero-colorway>Bone / Carbon / Gum</span>
+              <span class="hero__dots" data-hero-dots>
+                <button type="button" class="hero__dot" aria-label="Show Bone / Carbon / Gum" aria-current="true"></button>
+                <button type="button" class="hero__dot" aria-label="Show Flame / Bone / Gum"></button>
+                <button type="button" class="hero__dot" aria-label="Show Cobalt / Navy / Gum"></button>
+                <button type="button" class="hero__dot" aria-label="Show Triple Ink / Gum"></button>
+              </span>
+            </div>
           </div>
 
           <div class="hero__cue" data-exit="down" aria-hidden="true">
@@ -323,6 +361,21 @@
             <figcaption class="craft-detail__caption" data-reveal><span>C</span> The lockdown</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · MARQUEE ============ -->
+    <section class="marquee" data-marquee aria-label="Color in motion">
+      <div class="container">
+        <p class="marquee__eyebrow eyebrow" data-reveal>05 — In motion</p>
+      </div>
+      <div class="marquee__row" aria-hidden="true">
+        <span class="marquee__chunk">Color in motion — Drift<sup>®</sup> 01 — Walk on air — </span>
+        <span class="marquee__chunk">Color in motion — Drift<sup>®</sup> 01 — Walk on air — </span>
+      </div>
+      <div class="marquee__row marquee__row--outline" aria-hidden="true">
+        <span class="marquee__chunk">Made to move <em>you</em> — AW26 — The drop — </span>
+        <span class="marquee__chunk">Made to move <em>you</em> — AW26 — The drop — </span>
       </div>
     </section>
 

@@ -3,18 +3,20 @@
    yielding to the main thread in between, so startup stays responsive. */
 
 import { ScrollTrigger } from './motion.js';
+import { initSmoothScroll } from './modules/smooth-scroll.js';
 import { initHero } from './sections/hero.js';
 import { initStatement } from './sections/statement.js';
 import { initCollection } from './sections/collection.js';
 import { initCraft } from './sections/craft.js';
+import { initMarquee } from './sections/marquee.js';
 import { initBuy } from './sections/buy.js';
 import { initFooter } from './sections/footer.js';
 
-/* Above the fold (filled in as sections land) */
-const aboveTheFold = [initHero];
+/* Above the fold */
+const aboveTheFold = [initSmoothScroll, initHero];
 
 /* Below the fold, in page order */
-const belowTheFold = [initStatement, initCollection, initCraft, initBuy, initFooter];
+const belowTheFold = [initStatement, initCollection, initCraft, initMarquee, initBuy, initFooter];
 
 const yieldToMain = () => (globalThis.scheduler?.yield
   ? globalThis.scheduler.yield()

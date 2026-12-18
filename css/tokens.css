@@ -14,10 +14,13 @@
   --color-bone:   #f4f2ed; /* warm off-white · light section bg */
   --color-white:  #ffffff; /* cards on light · text on accent */
   --color-ash:    #8b8b93; /* muted text, both themes */
-  --color-flame:  #ff4d1c; /* accent: CTAs, highlights, kinetic details */
-  --color-cobalt: #2743ff; /* section stage: brand statement (COLOR IN MOTION) */
-  --color-volt:   #d9ff3d; /* section stage: featured collection */
-  --color-punch:  #ff3d7f; /* section stage: craftsmanship */
+  --color-flame:  #ff4d1c; /* THE brand color: hero field, accents, highlights */
+  --color-flame-deep: #d63d0e; /* flame for small text on light surfaces (AA) */
+  --color-sand:   #e7e3d8; /* product tiles and quiet surfaces on bone */
+  /* Reserved (not used as stages in the tonal direction) */
+  --color-cobalt: #2743ff;
+  --color-volt:   #d9ff3d;
+  --color-punch:  #ff3d7f;
   --color-line:   #e3e0d8; /* borders and dividers on light */
 
   /* ---------- Colour: semantic (components use these) ---------- */
@@ -79,7 +82,7 @@
   --container-width: 1280px;  /* content width */
   --gutter:          clamp(20px, 5vw, 80px);  /* page side margin */
   --header-height:   80px;
-  --section-pad-y:   clamp(64px, 4px + 8.6vw, 128px); /* vertical section rhythm */
+  --section-pad-y:   clamp(72px, 10vw, 160px); /* vertical rhythm: generous air */
   --section-title-gap: var(--space-48); /* title block → content */
   --grid-gap:        var(--space-24);   /* card grids */
   --stack-gap:       var(--space-16);   /* inner stacks */

@@ -1,0 +1,33 @@
+/* Lenis smooth scroll — required host styles.
+   Lenis adds .lenis / .lenis-smooth to <html> when it initialises. */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Lenis drives the scroll position itself: the browser must not also
+   adjust it (native smooth scrolling and scroll anchoring would fight
+   the animation frame loop and jitter). */
+html.lenis {
+  scroll-behavior: auto;
+  overflow-anchor: none;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}

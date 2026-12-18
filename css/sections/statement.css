@@ -7,25 +7,21 @@
    ========================================================================== */
 
 .statement {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 92svh;
-  background: var(--color-cobalt);
-  color: var(--color-bone);
+  background: var(--color-bone);
+  color: var(--color-ink);
 }
 
 .statement__eyebrow {
-  color: var(--color-bone); /* flame fails contrast on cobalt at meta size */
-  opacity: 0.72;
+  color: var(--color-ink);
+  opacity: 0.56;
   margin-bottom: var(--space-32);
 }
 
-/* ---------- Oversized headline ---------- */
+/* ---------- Headline: editorial, not shouting ---------- */
 .statement__title {
   font-family: var(--font-display);
-  font-size: clamp(56px, 11.5vw, 164px);
-  line-height: 0.92;
+  font-size: clamp(40px, 7vw, 96px);
+  line-height: 0.96;
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
 }
@@ -51,11 +47,25 @@
 /* Outlined middle row, echoing the hero's "ON AIR" treatment */
 .statement__row--outline .statement__row-inner {
   color: transparent;
-  -webkit-text-stroke: 2px var(--color-bone);
+  -webkit-text-stroke: 1.5px var(--color-ink);
 }
 
 .statement__accent {
   color: var(--color-flame);
+}
+
+/* Scrub-driven fill sweep: the accent starts bone like its row and
+   fills to flame as the section crosses the viewport. Only when JS
+   runs and motion is allowed; otherwise the flame fallback above. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .statement__accent {
+    color: transparent;
+    background-image: linear-gradient(90deg, var(--color-flame) 50%, var(--color-ink) 50%);
+    background-size: 201% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
 }
 
 /* ---------- Supporting copy ---------- */
@@ -69,20 +79,16 @@
   max-width: 38ch;
   font-size: var(--text-lead-size);
   line-height: var(--text-lead-lh);
-  opacity: 0.88;
+  opacity: 0.8;
 }
 
 .statement__copy strong {
   font-weight: var(--font-weight-semibold);
-  color: var(--color-white);
+  color: var(--color-ink);
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 767px) {
-  .statement {
-    min-height: 0;
-  }
-
   .statement__row--mid {
     margin-left: 8%;
   }

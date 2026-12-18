@@ -26,24 +26,38 @@ export function initCraft() {
       delay: 0.5,
     });
 
-    /* Feature ledger rises row by row */
+    /* Feature ledger rises row by row while its hairline rules draw in */
     gsap.fromTo(q('.craft-feature'),
-      { opacity: 0, y: 40 },
+      { opacity: 0, y: 40, '--rule': 0 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.8,
+        '--rule': 1,
+        duration: 0.9,
         ease: EASE_OUT,
         stagger: 0.1,
         scrollTrigger: { trigger: q('.craft__features'), start: 'top 78%' },
       });
 
-    /* Stage shoe: slow parallax drift with a settling tilt */
-    gsap.fromTo(q('.craft__stage img'),
-      { y: '6%', rotation: 3 },
+    /* Numbers follow their rows with a slight lag */
+    gsap.fromTo(q('.craft-feature__num'),
+      { x: -12, opacity: 0 },
       {
-        y: '-6%',
-        rotation: -2,
+        x: 0,
+        opacity: 0.56,
+        duration: 0.7,
+        ease: EASE_OUT,
+        stagger: 0.1,
+        delay: 0.2,
+        scrollTrigger: { trigger: q('.craft__features'), start: 'top 78%' },
+      });
+
+    /* Stage shoe: barely-there parallax drift */
+    gsap.fromTo(q('.craft__stage img'),
+      { y: '3%', rotation: 1.5 },
+      {
+        y: '-3%',
+        rotation: -1,
         ease: 'none',
         scrollTrigger: {
           trigger: q('.craft__anatomy'),

@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .collection {
-  background: var(--color-volt);
+  background: var(--color-bone);
   color: var(--color-ink);
 }
 
@@ -20,7 +20,7 @@
 
 .collection__eyebrow {
   color: var(--color-ink);
-  opacity: 0.72;
+  opacity: 0.56;
   margin-bottom: var(--space-16);
 }
 
@@ -44,30 +44,31 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding-top: var(--space-16);
-  border-top: var(--border-width) solid rgb(11 11 13 / 0.35);
-  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
-.product-card__link:hover {
-  border-top-color: var(--color-ink);
-}
-
+/* Quiet sand tile gives the product a stage without shouting */
 .product-card__media {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
   overflow: clip;
+  background: var(--color-sand);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.product-card__link:hover .product-card__media {
+  background: #ded9cb; /* sand, one step deeper */
 }
 
 .product-card__media img {
-  width: 88%;
-  filter: drop-shadow(0 24px 20px rgb(0 0 0 / 0.18));
+  width: 78%;
+  filter: drop-shadow(0 18px 16px rgb(0 0 0 / 0.14));
   transition: transform var(--duration-base) var(--ease-out);
 }
 
 .product-card__link:hover .product-card__media img {
-  transform: translateY(-5%) rotate(-6deg) scale(1.05);
+  transform: translateY(-3%) rotate(-3deg) scale(1.03);
 }
 
 .product-card__row {

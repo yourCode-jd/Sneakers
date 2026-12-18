@@ -29,17 +29,18 @@ export function initStatement() {
       scrollTrigger: { trigger: section, start: 'top 70%' },
     });
 
-    /* Opposing horizontal drift while the section crosses the viewport */
-    const drift = {
+    /* "fuel." fills ink → flame as its row crosses the viewport —
+       the section's one deliberate moment (the drift scrub was cut
+       in the calm-motion pass) */
+    gsap.to(q('.statement__accent'), {
+      backgroundPosition: '0% 0',
       ease: 'none',
       scrollTrigger: {
-        trigger: section,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: 0.8,
+        trigger: q('.statement__row--end'),
+        start: 'top 90%',
+        end: 'top 40%',
+        scrub: 0.6,
       },
-    };
-    gsap.fromTo(q('.statement__row--start'), { x: '3vw' }, { x: '-3vw', ...drift });
-    gsap.fromTo(q('.statement__row--end'), { x: '-3vw' }, { x: '3vw', ...drift });
+    });
   });
 }

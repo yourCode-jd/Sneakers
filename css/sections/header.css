@@ -34,16 +34,24 @@
 }
 
 .site-header__link {
-  padding: var(--space-8) var(--space-16);
+  margin: var(--space-8) var(--space-16);
+  padding-bottom: 3px;
   font-size: var(--text-ui-size);
   font-weight: var(--font-weight-medium);
   color: var(--color-ink);
   opacity: var(--opacity-80);
-  transition: opacity var(--duration-fast) var(--ease-out);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  transition: opacity var(--duration-fast) var(--ease-out),
+    background-size var(--duration-fast) var(--ease-out);
 }
 
-.site-header__link:hover {
+.site-header__link:hover,
+.site-header__link:focus-visible {
   opacity: 1;
+  background-size: 100% 2px;
 }
 
 .site-header__shop {

@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Section 05 — Marquee band ("In motion")
+   Bone palate-cleanser between punch craft and the ink drop. Two
+   counter-scrolling Anton rows; the second is outlined, echoing the
+   page's solid/outline treatment. Rows are duplicated for a seamless
+   xPercent −50 loop and are decorative (aria-hidden).
+   ========================================================================== */
+
+.marquee {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  padding-block: clamp(32px, 5vh, 64px);
+  border-top: var(--border-width) solid rgb(244 242 237 / 0.12);
+  overflow: clip;
+}
+
+.marquee__eyebrow {
+  color: var(--color-bone);
+  opacity: 0.5;
+  margin-bottom: var(--space-24);
+}
+
+.marquee__row {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.marquee__row + .marquee__row {
+  margin-top: var(--space-8);
+}
+
+.marquee__row--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(244 242 237 / 0.6);
+}
+
+.marquee__chunk {
+  display: block;
+  padding-right: 0.6em;
+}
+
+.marquee__chunk em {
+  font-style: normal;
+  color: var(--color-flame);
+  -webkit-text-stroke: 0;
+}
+
+/* Second row starts shifted so the loop origin isn't visible,
+   and under reduced motion the rows simply sit as a static lockup. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__row--outline {
+    transform: translateX(-8%);
+  }
+}

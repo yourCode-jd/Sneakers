@@ -7,8 +7,8 @@
 
 .buy {
   position: relative;
-  background: var(--color-ink);
-  color: var(--color-bone);
+  background: var(--color-bone);
+  color: var(--color-ink);
   overflow: clip;
 }
 
@@ -24,7 +24,7 @@
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   color: transparent;
-  -webkit-text-stroke: 2px rgb(244 242 237 / 0.14);
+  -webkit-text-stroke: 2px rgb(11 11 13 / 0.08);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -40,18 +40,18 @@
 
 /* ---------- Product panel ---------- */
 .buy__eyebrow {
-  color: var(--color-bone);
-  opacity: 0.72;
+  color: var(--color-ink);
+  opacity: 0.56;
   margin-bottom: var(--space-16);
 }
 
 .buy__title {
   font-family: var(--font-display);
-  font-size: clamp(48px, 7vw, 96px);
-  line-height: 0.92;
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 0.96;
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  color: var(--color-white);
+  color: var(--color-ink);
 }
 
 .buy__title em {
@@ -110,7 +110,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-8) var(--space-16);
-  border: var(--border-width) solid rgb(244 242 237 / 0.35);
+  border: var(--border-width) solid rgb(11 11 13 / 0.3);
   border-radius: var(--radius-pill);
   font-size: var(--text-ui-size);
   font-weight: var(--font-weight-medium);
@@ -127,13 +127,13 @@
 }
 
 .buy__option:hover span {
-  border-color: var(--color-bone);
+  border-color: var(--color-ink);
 }
 
 .buy__option input:checked + span {
-  background: var(--color-bone);
-  border-color: var(--color-bone);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bone);
 }
 
 .buy__option input:focus-visible + span {
@@ -143,7 +143,7 @@
 
 .buy__error {
   margin-top: var(--space-12);
-  color: var(--color-flame);
+  color: var(--color-flame-deep); /* AA on bone at body size */
   font-weight: var(--font-weight-medium);
 }
 
@@ -153,11 +153,18 @@
 
 .buy__add {
   margin-top: var(--space-32);
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+
+.buy__add:hover {
+  background: var(--color-flame);
+  color: var(--color-white);
 }
 
 .buy__add.is-added {
-  background: var(--color-bone);
-  color: var(--color-ink);
+  background: var(--color-flame-deep);
+  color: var(--color-white);
 }
 
 /* ---------- Shoe visual (stacked colorways) ---------- */
@@ -189,7 +196,7 @@
   width: 96%;
   max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 48px 40px rgb(0 0 0 / 0.45));
+  filter: drop-shadow(0 32px 28px rgb(0 0 0 / 0.18));
 }
 
 /* ---------- Toast ---------- */
@@ -200,10 +207,10 @@
   z-index: var(--z-overlay);
   max-width: min(400px, calc(100vw - 2 * var(--space-24)));
   padding: var(--space-16) var(--space-24);
-  background: var(--color-bone);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-bone);
   border-radius: var(--radius-md);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.35);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.3);
   opacity: 0;
   transform: translateY(16px);
   pointer-events: none;

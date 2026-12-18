@@ -117,9 +117,9 @@ export function initBuy() {
 
     /* Shoe rises in once, then floats */
     const float = gsap.to(q('.buy__shoe-float'), {
-      y: 12,
-      rotation: 1.2,
-      duration: 3,
+      y: 8,
+      rotation: 0.8,
+      duration: 3.4,
       ease: 'sine.inOut',
       yoyo: true,
       repeat: -1,
@@ -143,6 +143,7 @@ export function initBuy() {
         scrub: 0.8,
       },
     });
+
 
     return () => {
       motionOn = false;

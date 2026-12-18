@@ -22,17 +22,18 @@ export const MQ = {
 /* Composition unit — same as CSS --u: 1u = 1 design px at 1440. */
 export const unit = (el) => Math.max(0.5, Math.min(el.clientWidth, 1920) / 1440);
 
-/* Standard scroll reveal for [data-reveal] children of a section. */
+/* Standard scroll reveal for [data-reveal] children of a section.
+   Calm by default: short travel, soft ease, unhurried. */
 export function revealOnScroll(section, targets = '[data-reveal]', vars = {}) {
   const els = gsap.utils.toArray(targets, section);
   if (!els.length) return null;
   return gsap.fromTo(els,
-    { opacity: 0, y: 40 },
+    { opacity: 0, y: 24 },
     {
       opacity: 1,
       y: 0,
-      duration: DUR.base,
-      ease: EASE_OUT,
+      duration: 0.9,
+      ease: 'power3.out',
       stagger: 0.08,
       scrollTrigger: { trigger: section, start: 'top 75%' },
       ...vars,

@@ -12,10 +12,12 @@
 | `--color-bone` | `#F4F2ED` | Warm off-white. Light section bg; text on dark |
 | `--color-white` | `#FFFFFF` | Cards on light; strong text on dark |
 | `--color-ash` | `#8B8B93` | Muted text, both themes |
-| `--color-flame` | `#FF4D1C` | Accent: CTAs, highlights, kinetic details; hero stage |
-| `--color-cobalt` | `#2743FF` | Section stage: brand statement (COLOR IN MOTION) |
-| `--color-volt` | `#D9FF3D` | Section stage: featured collection |
-| `--color-punch` | `#FF3D7F` | Section stage: craftsmanship |
+| `--color-flame` | `#FF4D1C` | THE brand color: hero stage, accents, outline moments |
+| `--color-flame-deep` | `#D63D0E` | Flame for small text on light surfaces (AA) |
+| `--color-sand` | `#E7E3D8` | Product tiles / quiet surfaces on bone |
+| `--color-cobalt/volt/punch` | — | Reserved; retired as stages in the tonal direction |
+
+**Tonal direction (current):** neutrals dominate; coral appears once as a field (hero) and otherwise only as accent. Stage rhythm: coral hero → bone statement → bone collection → **ink craft + ink marquee** (the dark anchor) → bone drop → ink footer.
 | `--color-line` | `#E3E0D8` | Borders / dividers on light |
 
 - Semantic aliases: `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-border`, etc.
@@ -68,7 +70,8 @@
 
 - GSAP 3.13.0 + ScrollTrigger vendored in [`js/vendor/`](js/vendor/), loaded deferred; [`js/motion.js`](js/motion.js) registers the plugin and exports shared helpers (`DUR`, eases, `MQ`, `unit`, `revealOnScroll`).
 - **Reduced motion:** every scroll animation registers inside `gsap.matchMedia(MQ.motion)`; `[data-reveal]` elements hide only under `html.js`, so content is never lost without JS, and a CSS `prefers-reduced-motion` guard kills transitions.
-- Smooth scrolling (Lenis) is **not** included — the brief names GSAP + ScrollTrigger only. Say the word if the storyboard assumes it.
+- **Smooth scrolling:** Lenis (vendored, `js/vendor/lenis.min.js`), driven by GSAP's ticker and synced with ScrollTrigger in `js/modules/smooth-scroll.js`. Disabled under reduced motion; in-page anchors scroll through it and move focus.
+- **Motion philosophy (calm & intentional):** big choreography lives in the hero only; every other section gets quiet rises (24–32px, `power3.out`, ~0.9s) and barely-there parallax. One deliberate moment per section (statement's accent fill, craft's rule draw, marquee's slow cruise). No velocity-reactive effects.
 
 ## File organization
 
