@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Hero — full-screen coral stage, oversized floating sneaker, editorial type.
+   Layers: .hero (ink backdrop, revealed by the exit transition)
+           └ .hero__frame (coral card: header + type + shoe + foot row)
+   Shoe wrappers, outer → inner:
+     .hero__shoe        placement (CSS only)
+     .hero__shoe-move   scroll scrub target (GSAP)
+     .hero__shoe-float  entrance + idle float target (GSAP)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  background: var(--color-ink); /* shows behind the frame during the exit transition */
+  overflow: clip;
+}
+
+.hero__frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-flame);
+  color: var(--color-ink);
+  overflow: clip;
+}
+
+.hero__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(var(--container-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  min-height: 0;
+}
+
+/* ---------- Editorial type ---------- */
+.hero__eyebrow {
+  z-index: 1;
+  margin-top: clamp(4px, 1.5vh, 16px);
+  color: var(--color-ink);
+  opacity: 0.72;
+}
+
+.hero__eyebrow span {
+  display: inline-block; /* transforms don't apply to inline boxes */
+}
+
+.hero__title {
+  z-index: 1;
+  margin-top: clamp(4px, 1.5vh, 20px);
+  font-family: var(--font-display);
+  font-size: clamp(72px, 14.5vw, 208px);
+  line-height: 0.88;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.hero__line {
+  display: block;
+  overflow: clip;
+}
+
+.hero__line-inner {
+  display: block;
+}
+
+.hero__line--thin .hero__line-inner {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-ink); /* outlined second line: hierarchy without weight */
+}
+
+/* ---------- Shoe ---------- */
+.hero__shoe {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  z-index: 2;
+  width: min(76vw, 980px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero__shoe img {
+  width: 100%;
+  filter: drop-shadow(0 60px 50px rgb(0 0 0 / 0.22));
+}
+
+/* ---------- Bottom row: pitch left, meta right ---------- */
+.hero__foot {
+  z-index: 3;
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-24);
+  width: 100%;
+  padding-bottom: clamp(20px, 4vh, 48px);
+}
+
+.hero__sub {
+  max-width: 34ch;
+  font-size: var(--text-lead-size);
+  line-height: var(--text-lead-lh);
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.hero__meta {
+  text-align: right;
+  font-size: var(--text-meta-size);
+  line-height: var(--text-meta-lh);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.hero__price {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-h2-size);
+  line-height: 1;
+  letter-spacing: var(--tracking-caps);
+  opacity: 1;
+  margin-bottom: var(--space-8);
+}
+
+/* ---------- Scroll cue ---------- */
+.hero__cue {
+  position: absolute;
+  bottom: clamp(20px, 4vh, 48px);
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  font-size: var(--text-meta-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.hero__cue-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  opacity: 0.72;
+}
+
+.hero__cue-inner::after {
+  content: '';
+  width: 1px;
+  height: 36px;
+  background: var(--color-ink);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .hero__shoe {
+    width: 94vw;
+    top: 50%;
+  }
+
+  .hero__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+    padding-bottom: var(--space-24);
+  }
+
+  .hero__meta {
+    text-align: left;
+  }
+
+  .hero__price {
+    display: inline;
+    margin-right: var(--space-12);
+    font-size: var(--text-h3-size);
+  }
+
+  .hero__cue {
+    display: none;
+  }
+}
+
+/* ---------- Entrance initial states ----------
+   Only when JS runs AND motion is allowed; GSAP animates to the
+   visible state and leaves inline styles in place (no clearProps).
+   [data-enter] inners animate on entrance; [data-exit] outers are
+   owned by the scroll scrub — never the same element. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__line-inner {
+    transform: translateY(112%);
+  }
+
+  .js .hero__shoe {
+    opacity: 0;
+  }
+
+  .js .hero [data-enter] {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}

@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sneaker — Premium Footwear</title>
   <meta name="description" content="Premium footwear, engineered for the street. Explore the collection.">
-  <meta name="theme-color" content="#0b0b0d">
+  <meta name="theme-color" content="#ff4d1c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4D1C'/%3E%3C/svg%3E">
 
   <!-- Mark that JS is running: [data-reveal] elements hide only under html.js -->
   <script>document.documentElement.classList.add('js');</script>
@@ -20,14 +21,19 @@
   <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
+  <!-- Hero shoe is the LCP candidate -->
+  <link rel="preload" as="image" type="image/avif"
+    imagesrcset="assets/images/hero/shoe-600.avif 600w, assets/images/hero/shoe-1200.avif 1200w"
+    imagesizes="(min-width: 768px) min(76vw, 980px), 94vw"
+    fetchpriority="high">
+
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <!-- Section stylesheets are added here as sections are built:
   <link rel="stylesheet" href="css/sections/header.css">
   <link rel="stylesheet" href="css/sections/hero.css">
-  -->
+  <link rel="stylesheet" href="css/sections/statement.css">
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
@@ -36,10 +42,101 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- <header> lands with the first build step -->
-
   <main id="main">
-    <!-- Sections are added here per the approved storyboard. -->
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-hero aria-label="Drift 01 — featured sneaker">
+      <div class="hero__frame">
+
+        <header class="site-header" data-exit="up">
+          <div class="site-header__inner" data-enter>
+            <a class="site-header__logo" href="#main">Drift<sup>®</sup></a>
+            <nav class="site-header__nav" aria-label="Primary">
+              <a class="site-header__link" href="#collection">Collection</a>
+              <a class="site-header__link" href="#craft">Craft</a>
+              <a class="site-header__link" href="#story">Story</a>
+              <a class="btn btn--ink btn--sm site-header__shop" href="#shop">Shop</a>
+            </nav>
+          </div>
+        </header>
+
+        <div class="hero__body">
+          <p class="hero__eyebrow eyebrow" data-exit="up"><span data-enter>AW26 — Drop 01</span></p>
+
+          <h1 class="hero__title">
+            <span class="hero__line"><span class="hero__line-inner">Walk</span></span>
+            <span class="hero__line hero__line--thin"><span class="hero__line-inner">on air</span></span>
+          </h1>
+
+          <div class="hero__shoe">
+            <div class="hero__shoe-move">
+              <div class="hero__shoe-float">
+                <picture>
+                  <source type="image/avif"
+                    srcset="assets/images/hero/shoe-600.avif 600w, assets/images/hero/shoe-1200.avif 1200w"
+                    sizes="(min-width: 768px) min(76vw, 980px), 94vw">
+                  <img
+                    src="assets/images/hero/shoe-1200.webp"
+                    srcset="assets/images/hero/shoe-600.webp 600w, assets/images/hero/shoe-1200.webp 1200w"
+                    sizes="(min-width: 768px) min(76vw, 980px), 94vw"
+                    width="1200" height="610" fetchpriority="high" decoding="async"
+                    alt="Drift 01 sneaker in bone and carbon with a gum sole, floating in mid-air in side profile">
+                </picture>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__foot" data-exit="down">
+            <div class="hero__pitch" data-enter>
+              <p class="hero__sub">The Drift 01. Feather-light engineered knit over a sculpted
+                cloud-foam sole — 290&nbsp;grams of lift, built for the street.</p>
+              <div class="hero__cta">
+                <a class="btn btn--ink" href="#shop">Shop the drop</a>
+                <a class="btn btn--ghost-ink" href="#craft">Explore the craft</a>
+              </div>
+            </div>
+            <p class="hero__meta" data-enter>
+              <span class="hero__price">$180</span>
+              Bone / Carbon / Gum
+            </p>
+          </div>
+
+          <div class="hero__cue" data-exit="down" aria-hidden="true">
+            <span class="hero__cue-inner" data-enter>Scroll</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 02 · BRAND STATEMENT ============ -->
+    <section class="statement section" id="story" data-statement aria-labelledby="statement-title">
+      <div class="container">
+        <p class="statement__eyebrow eyebrow" data-reveal>02 — Color in motion</p>
+
+        <h2 class="statement__title" id="statement-title">
+          <span class="statement__row statement__row--start">
+            <span class="statement__row-inner">Color is</span>
+          </span>
+          <span class="statement__row statement__row--mid statement__row--outline">
+            <span class="statement__row-inner">not a finish</span>
+          </span>
+          <span class="statement__row statement__row--end">
+            <span class="statement__row-inner">it's <span class="statement__accent">fuel.</span></span>
+          </span>
+        </h2>
+
+        <div class="statement__foot">
+          <p class="statement__copy" data-reveal>
+            Drift was born from a simple belief — <strong>movement deserves
+            color.</strong> Every silhouette starts with pigment and pace:
+            foam dipped in sunrise coral, knit tuned to the rhythm of the
+            street. We don't follow the palette. We are the palette.
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- <footer> lands with the last build step -->

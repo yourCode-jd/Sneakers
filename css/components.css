@@ -28,6 +28,29 @@
   color: var(--color-text-inverse);
 }
 
+/* On the accent/coral surface, where the flame button would vanish. */
+.btn--ink {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+
+.btn--ink:hover {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+/* Ghost on a light/accent surface: inherits the local ink colour. */
+.btn--ghost-ink {
+  border: var(--border-width) solid currentColor;
+  color: var(--color-ink);
+}
+
+.btn--ghost-ink:hover {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  border-color: var(--color-ink);
+}
+
 .btn--ghost {
   border: var(--border);
   color: var(--color-text-strong);

@@ -12,7 +12,8 @@
 | `--color-bone` | `#F4F2ED` | Warm off-white. Light section bg; text on dark |
 | `--color-white` | `#FFFFFF` | Cards on light; strong text on dark |
 | `--color-ash` | `#8B8B93` | Muted text, both themes |
-| `--color-flame` | `#FF4D1C` | Accent: CTAs, highlights, kinetic details |
+| `--color-flame` | `#FF4D1C` | Accent: CTAs, highlights, kinetic details; hero stage |
+| `--color-cobalt` | `#2743FF` | Section stage: brand statement (COLOR IN MOTION) |
 | `--color-line` | `#E3E0D8` | Borders / dividers on light |
 
 - Semantic aliases: `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-border`, etc.

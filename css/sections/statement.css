@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Section 02 — Brand statement ("COLOR IN MOTION")
+   Cobalt stage after the coral hero. Oversized three-row editorial
+   headline with staggered indentation; supporting copy bottom-right.
+   Rows: .statement__row (scroll-drift scrub target, overflow clip)
+         └ .statement__row-inner (rise-on-reveal target)
+   ========================================================================== */
+
+.statement {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 92svh;
+  background: var(--color-cobalt);
+  color: var(--color-bone);
+}
+
+.statement__eyebrow {
+  color: var(--color-bone); /* flame fails contrast on cobalt at meta size */
+  opacity: 0.72;
+  margin-bottom: var(--space-32);
+}
+
+/* ---------- Oversized headline ---------- */
+.statement__title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 11.5vw, 164px);
+  line-height: 0.92;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.statement__row {
+  display: block;
+  overflow: clip;
+}
+
+.statement__row-inner {
+  display: block;
+}
+
+/* Staggered editorial indentation */
+.statement__row--mid {
+  margin-left: 14%;
+}
+
+.statement__row--end {
+  text-align: right;
+}
+
+/* Outlined middle row, echoing the hero's "ON AIR" treatment */
+.statement__row--outline .statement__row-inner {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-bone);
+}
+
+.statement__accent {
+  color: var(--color-flame);
+}
+
+/* ---------- Supporting copy ---------- */
+.statement__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: clamp(32px, 6vh, 64px);
+}
+
+.statement__copy {
+  max-width: 38ch;
+  font-size: var(--text-lead-size);
+  line-height: var(--text-lead-lh);
+  opacity: 0.88;
+}
+
+.statement__copy strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .statement {
+    min-height: 0;
+  }
+
+  .statement__row--mid {
+    margin-left: 8%;
+  }
+
+  .statement__eyebrow {
+    margin-bottom: var(--space-24);
+  }
+
+  .statement__foot {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Reveal initial state (JS + motion only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .statement__row-inner {
+    transform: translateY(112%);
+  }
+}

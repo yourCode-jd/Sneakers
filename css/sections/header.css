@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Site header — minimal navigation over the hero (coral surface → ink text).
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  z-index: 3;
+  height: var(--header-height);
+  padding-inline: var(--gutter);
+}
+
+/* Inner wrapper: entrance target ([data-enter]); the outer is the scroll-exit
+   target ([data-exit]) — one GSAP owner per element. */
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  height: 100%;
+}
+
+.site-header__logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.site-header__link {
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--text-ui-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ink);
+  opacity: var(--opacity-80);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.site-header__link:hover {
+  opacity: 1;
+}
+
+.site-header__shop {
+  margin-left: var(--space-8);
+}
+
+/* Mobile: wordmark + shop button only */
+@media (max-width: 767px) {
+  .site-header__link {
+    display: none;
+  }
+}

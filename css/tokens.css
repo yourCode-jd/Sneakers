@@ -15,6 +15,7 @@
   --color-white:  #ffffff; /* cards on light · text on accent */
   --color-ash:    #8b8b93; /* muted text, both themes */
   --color-flame:  #ff4d1c; /* accent: CTAs, highlights, kinetic details */
+  --color-cobalt: #2743ff; /* section stage: brand statement (COLOR IN MOTION) */
   --color-line:   #e3e0d8; /* borders and dividers on light */
 
   /* ---------- Colour: semantic (components use these) ---------- */
