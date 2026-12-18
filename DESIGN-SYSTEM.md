@@ -14,6 +14,8 @@
 | `--color-ash` | `#8B8B93` | Muted text, both themes |
 | `--color-flame` | `#FF4D1C` | Accent: CTAs, highlights, kinetic details; hero stage |
 | `--color-cobalt` | `#2743FF` | Section stage: brand statement (COLOR IN MOTION) |
+| `--color-volt` | `#D9FF3D` | Section stage: featured collection |
+| `--color-punch` | `#FF3D7F` | Section stage: craftsmanship |
 | `--color-line` | `#E3E0D8` | Borders / dividers on light |
 
 - Semantic aliases: `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-border`, etc.

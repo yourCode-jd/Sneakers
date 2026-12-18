@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Section 03 — Featured collection
+   Volt stage after the cobalt statement. Editorial product grid:
+   transparent cards over the stage, hairline ink rules, floating cutouts.
+   ========================================================================== */
+
+.collection {
+  background: var(--color-volt);
+  color: var(--color-ink);
+}
+
+/* ---------- Section head: title left, action right ---------- */
+.collection__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-24);
+  margin-bottom: var(--section-title-gap);
+}
+
+.collection__eyebrow {
+  color: var(--color-ink);
+  opacity: 0.72;
+  margin-bottom: var(--space-16);
+}
+
+.collection__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-lh);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* ---------- Grid ---------- */
+.collection__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+}
+
+/* ---------- Product card ---------- */
+.product-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: var(--space-16);
+  border-top: var(--border-width) solid rgb(11 11 13 / 0.35);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.product-card__link:hover {
+  border-top-color: var(--color-ink);
+}
+
+.product-card__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+}
+
+.product-card__media img {
+  width: 88%;
+  filter: drop-shadow(0 24px 20px rgb(0 0 0 / 0.18));
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.product-card__link:hover .product-card__media img {
+  transform: translateY(-5%) rotate(-6deg) scale(1.05);
+}
+
+.product-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.product-card__name {
+  font-family: var(--font-display);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-lh);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.product-card__price {
+  font-weight: var(--font-weight-semibold);
+}
+
+.product-card__colorway {
+  margin-top: var(--space-4);
+  font-size: var(--text-meta-size);
+  line-height: var(--text-meta-lh);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  opacity: 0.64;
+}
+
+.product-card__cta {
+  display: inline-block;
+  margin-top: var(--space-16);
+  font-size: var(--text-ui-size);
+  font-weight: var(--font-weight-semibold);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  padding-bottom: 4px;
+  align-self: start;
+  transition: background-size var(--duration-fast) var(--ease-out);
+}
+
+.product-card__link:hover .product-card__cta,
+.product-card__link:focus-visible .product-card__cta {
+  background-size: 100% 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .collection__grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--space-48);
+  }
+}
+
+@media (max-width: 767px) {
+  .collection__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+
+  .collection__grid {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-32);
+  }
+
+  .product-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .product-card__media img {
+    width: 80%;
+  }
+}
